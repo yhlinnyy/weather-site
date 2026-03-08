@@ -1,0 +1,137 @@
+﻿﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>天气预报</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="header">
+        <div class="header__title">
+          <h1>天气预报</h1>
+          <p class="muted">城市搜索 + 收藏切换；数据来自 Open-Meteo（无需 Key）。</p>
+        </div>
+        <div class="header__right">
+          <div id="envHint" class="envHint" role="note" aria-live="polite"></div>
+        </div>
+      </header>
+
+      <main class="panel">
+        <section class="toolbar" aria-label="查询工具栏">
+          <div class="field">
+            <label class="label" for="q">城市 / 地点</label>
+            <div class="field__row">
+              <input id="q" class="input" type="text" placeholder="例如：上海 / Beijing / Tokyo" autocomplete="off" />
+              <button id="btnSearch" class="btn btn--primary" type="button">搜索</button>
+              <button id="btnLocate" class="btn" type="button">定位</button>
+              <button id="btnRefresh" class="btn" type="button" disabled>刷新</button>
+            </div>
+            <div class="field__sub">
+              <div id="message" class="message" role="status" aria-live="polite"></div>
+              <div class="hint">
+                <span>提示：</span>
+                <span class="mono">file://</span> 下可能无法定位；建议用
+                <span class="mono">python -m http.server 8000</span> 然后访问
+                <span class="mono">http://localhost:8000/weather-site/</span>。
+              </div>
+            </div>
+            <div id="suggest" class="suggest" role="listbox" aria-label="地点建议"></div>
+          </div>
+
+          <div class="favorites" aria-label="收藏城市">
+            <div class="favorites__top">
+              <div>
+                <div class="favorites__title">收藏</div>
+                <div class="small muted">选中地点会自动加入收藏，方便下次切换。</div>
+              </div>
+              <button id="btnClearFav" class="btn btn--ghost" type="button" title="清空收藏">清空</button>
+            </div>
+            <div id="favorites" class="favorites__list" aria-label="收藏列表"></div>
+          </div>
+        </section>
+
+        <section class="content" aria-label="天气内容">
+          <div class="grid">
+            <article class="card" aria-label="当前天气">
+              <div class="card__top">
+                <div class="place">
+                  <div id="placeName" class="place__name">—</div>
+                  <div id="placeMeta" class="place__meta muted">未选择地点</div>
+                </div>
+                <div class="statusRow">
+                  <div id="status" class="badge" aria-label="状态">
+                    <span class="badge__dot" aria-hidden="true"></span>
+                    <span id="statusText">待查询</span>
+                  </div>
+                  <button id="btnFavToggle" class="btn btn--ghost" type="button" disabled>收藏</button>
+                </div>
+              </div>
+
+              <div class="now">
+                <div class="now__left">
+                  <div id="nowDesc" class="now__desc muted">—</div>
+                  <div id="nowTemp" class="now__temp">--°</div>
+                </div>
+                <div class="now__right">
+                  <div class="kv">
+                    <div class="kv__k">体感</div>
+                    <div id="nowFeels" class="kv__v">--</div>
+                  </div>
+                  <div class="kv">
+                    <div class="kv__k">湿度</div>
+                    <div id="nowRH" class="kv__v">--</div>
+                  </div>
+                  <div class="kv">
+                    <div class="kv__k">风</div>
+                    <div id="nowWind" class="kv__v">--</div>
+                  </div>
+                  <div class="kv">
+                    <div class="kv__k">降水</div>
+                    <div id="nowPrecip" class="kv__v">--</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card__foot">
+                <div class="small muted">
+                  更新：
+                  <span id="updatedAt" class="mono">—</span>
+                </div>
+                <div class="small muted">
+                  最后查询：
+                  <span id="lastQueryAt" class="mono">—</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" aria-label="未来 7 天">
+              <div class="card__head">
+                <div class="card__title">未来 7 天</div>
+                <div class="small muted">最高 / 最低 / 降水概率</div>
+              </div>
+              <div id="forecast" class="forecast" aria-label="7 天游预报列表"></div>
+            </article>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="small muted">
+            本地存储：
+            <span class="mono">localStorage['weather.app.v1']</span>
+          </div>
+          <div class="small muted">
+            时区：
+            <span id="tz" class="mono">—</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+
